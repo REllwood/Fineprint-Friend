@@ -532,5 +532,7 @@ document.querySelector('#limitations-button').addEventListener('click', () => {
 elements.cancel.addEventListener('click', () => activeController?.abort());
 elements.roomCancel.addEventListener('click', () => activeController?.abort());
 elements.dialogCancel.addEventListener('click', () => activeController?.abort());
+// A finished job's message belongs to the dialog it ran in, so it is not carried into the next one.
+elements.dialog.addEventListener('close', () => { elements.dialogStatus.hidden = !elements.dialogStatus.classList.contains('loading'); });
 
 restore();
