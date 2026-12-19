@@ -478,6 +478,15 @@ async function preparePack() {
   elements.dialog.showModal();
 }
 
+// The masthead link points at the source box, which is hidden while a project is open.
+// It then leads to the start of the reading room instead, and the project is kept.
+document.querySelector('.masthead a').addEventListener('click', (event) => {
+  if (elements.room.hidden) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+  elements.room.querySelector('.document-nav').scrollTop = 0;
+  elements.projectTitle.focus({ preventScroll: true });
+});
 document.querySelector('#analyse-button').addEventListener('click', () => analyse(elements.input.value, elements.title.value, sourceMethod));
 elements.input.addEventListener('input', () => { sourceMethod = 'pasted text'; });
 document.querySelector('#sample-button').addEventListener('click', () => {
