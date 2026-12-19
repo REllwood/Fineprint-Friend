@@ -38,7 +38,13 @@ label { display: block; font-weight: 750; font-size: .78rem; margin: .85rem 0 .3
 #cancel-job { width: 100%; margin-top: .5rem; }
 #room-cancel-job, #dialog-cancel-job { width: 100%; margin-top: .5rem; }
 .reading-room { min-height: calc(100vh - 4.5rem); display: grid; grid-template-columns: 15rem minmax(24rem, 1.1fr) minmax(22rem, .9fr); }
-.document-nav { border-right: 1px solid var(--rule); background: var(--warm); padding: 1.5rem 1rem; position: sticky; top: 0; height: calc(100vh - 4.5rem); }
+.document-nav { border-right: 1px solid var(--rule); background: var(--warm); padding: 1.5rem 1rem; position: sticky; top: 0; height: calc(100vh - 4.5rem); overflow-y: auto; }
+/* When the panel is taller than the window, its content fades out at the edges where it is clipped.
+   Each fade rests in the panel's padding, so the top fade covers nothing until the panel is scrolled
+   and the bottom fade covers nothing once the scroll reaches the end. */
+.document-nav::before, .document-nav::after { content: ''; display: block; position: sticky; height: 1.5rem; pointer-events: none; }
+.document-nav::before { top: -1.5rem; margin-top: -1.5rem; background: linear-gradient(var(--warm), transparent); }
+.document-nav::after { bottom: -1.5rem; margin-bottom: -1.5rem; background: linear-gradient(transparent, var(--warm)); }
 .document-nav h2 { font: 700 1.5rem/1.15 Georgia, serif; margin: 0 0 1.5rem; overflow-wrap: anywhere; }
 .nav-actions { display: grid; gap: .5rem; margin-top: 1.5rem; }
 .document-nav > p:last-child { color: #646b68; font-size: .75rem; line-height: 1.5; margin-top: 2rem; }
@@ -84,6 +90,7 @@ dialog::backdrop { background: rgba(24,32,29,.55); }
 .change-text del { background: #f5dfd7; color: #6d2a17; }
 .change-text ins { background: #cfe5d8; color: #1f4435; text-decoration: none; font-weight: 700; }
 .export-actions, .dialog-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+#dialog-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #print-pack { display: none; }
 @media (max-width: 900px) {
   .reading-room { grid-template-columns: 1fr 1fr; }

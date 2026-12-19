@@ -255,6 +255,8 @@ function showIntake() {
   elements.search.value = '';
   elements.title.value = 'Untitled supplied document';
   elements.input.value = '';
+  // Without this, choosing the same file again fires no change event and nothing loads.
+  elements.file.value = '';
   sourceMethod = 'pasted text';
   elements.room.hidden = true;
   elements.intake.hidden = false;
@@ -476,6 +478,15 @@ async function preparePack() {
   elements.dialog.showModal();
 }
 
+// The masthead link points at the source box, which is hidden while a project is open.
+// It then leads to the start of the reading room instead, and the project is kept.
+document.querySelector('.masthead a').addEventListener('click', (event) => {
+  if (elements.room.hidden) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+  elements.room.querySelector('.document-nav').scrollTop = 0;
+  elements.projectTitle.focus({ preventScroll: true });
+});
 document.querySelector('#analyse-button').addEventListener('click', () => analyse(elements.input.value, elements.title.value, sourceMethod));
 elements.input.addEventListener('input', () => { sourceMethod = 'pasted text'; });
 document.querySelector('#sample-button').addEventListener('click', () => {
@@ -532,5 +543,7 @@ document.querySelector('#limitations-button').addEventListener('click', () => {
 elements.cancel.addEventListener('click', () => activeController?.abort());
 elements.roomCancel.addEventListener('click', () => activeController?.abort());
 elements.dialogCancel.addEventListener('click', () => activeController?.abort());
+// A finished job's message belongs to the dialog it ran in, so it is not carried into the next one.
+elements.dialog.addEventListener('close', () => { elements.dialogStatus.hidden = !elements.dialogStatus.classList.contains('loading'); });
 
 restore();
