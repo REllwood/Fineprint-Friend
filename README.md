@@ -10,7 +10,7 @@
 
 </div>
 
-Terms of service and privacy policies are long, and the parts that matter are spread through them. Fineprint Friend reads one with you. It numbers every paragraph, points out the clauses worth a closer look (renewal, cancellation, data sharing), links each prompt to the exact text, and helps you write down the questions you'd want answered. It runs offline and doesn't give legal advice.
+Terms of service and privacy policies are long, and the parts that matter are spread through them. Fineprint Friend reads one with you. It numbers every paragraph, points out the clauses worth a closer look (renewal, cancellation, data sharing), links each prompt to the exact text, and helps you write down the questions you would want answered. It runs offline and does not give legal advice.
 
 ## What it does
 
