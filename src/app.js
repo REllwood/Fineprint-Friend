@@ -255,6 +255,8 @@ function showIntake() {
   elements.search.value = '';
   elements.title.value = 'Untitled supplied document';
   elements.input.value = '';
+  // Without this, choosing the same file again fires no change event and nothing loads.
+  elements.file.value = '';
   sourceMethod = 'pasted text';
   elements.room.hidden = true;
   elements.intake.hidden = false;
